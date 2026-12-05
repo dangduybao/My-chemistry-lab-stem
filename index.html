@@ -1,159 +1,613 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STEM Hóa Học 10 – Bảng Tuần Hoàn Tương Tác</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+    /* ==================== HỆ THỐNG BIẾN GIAO DIỆN DARK / LIGHT ==================== */
+    :root {
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Lưới Bảng Tuần Hoàn 18 cột chuẩn */
+    [data-theme="dark"] {
+      --bg-base: #060b19;
+      --bg-grad-1: #0b132b;
+      --bg-grad-2: #060b19;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --glass-bg: rgba(15, 23, 42, 0.62);
+      --glass-bg-strong: rgba(15, 23, 42, 0.86);
+      --glass-border: rgba(148, 163, 184, 0.16);
+      --glass-border-hover: rgba(96, 165, 250, 0.45);
+      --glass-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.55);
+      --surface-subtle: rgba(30, 41, 59, 0.55);
+      --surface-input: rgba(15, 23, 42, 0.72);
+      --pill-bg: rgba(30, 41, 59, 0.7);
+      --pill-hover: rgba(51, 65, 85, 0.85);
+      --pill-text: #cbd5e1;
+      --orb-opacity: 0.34;
+      --orbital-bg: rgba(15, 23, 42, 0.9);
+      --orbital-border: #64748b;
+      --scroll-track: rgba(15, 23, 42, 0.6);
+      --scroll-thumb: rgba(100, 116, 139, 0.65);
+
+      /* Màu phân loại nguyên tố (Dark Mode Neon-Glass) */
+      --metal-bg: linear-gradient(145deg, rgba(30, 58, 138, 0.48), rgba(29, 78, 216, 0.22));
+      --metal-border: rgba(96, 165, 250, 0.42);
+      --metal-text: #dbeafe;
+      --metal-glow: rgba(59, 130, 246, 0.52);
+
+      --nonmetal-bg: linear-gradient(145deg, rgba(6, 78, 59, 0.5), rgba(16, 185, 129, 0.22));
+      --nonmetal-border: rgba(52, 211, 153, 0.42);
+      --nonmetal-text: #d1fae5;
+      --nonmetal-glow: rgba(16, 185, 129, 0.52);
+
+      --metalloid-bg: linear-gradient(145deg, rgba(120, 53, 15, 0.52), rgba(245, 158, 11, 0.22));
+      --metalloid-border: rgba(251, 191, 36, 0.44);
+      --metalloid-text: #fef3c7;
+      --metalloid-glow: rgba(245, 158, 11, 0.52);
+
+      --noble-bg: linear-gradient(145deg, rgba(76, 29, 149, 0.52), rgba(139, 92, 246, 0.24));
+      --noble-border: rgba(167, 139, 250, 0.45);
+      --noble-text: #ede9fe;
+      --noble-glow: rgba(139, 92, 246, 0.55);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #eef4ff;
+      --bg-grad-1: #f8fbff;
+      --bg-grad-2: #e6eefc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-bg-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(148, 163, 184, 0.32);
+      --glass-border-hover: rgba(37, 99, 235, 0.45);
+      --glass-shadow: 0 12px 32px -10px rgba(30, 58, 138, 0.12);
+      --surface-subtle: rgba(241, 245, 249, 0.85);
+      --surface-input: rgba(255, 255, 255, 0.92);
+      --pill-bg: rgba(226, 232, 240, 0.75);
+      --pill-hover: rgba(203, 213, 225, 0.9);
+      --pill-text: #334155;
+      --orb-opacity: 0.42;
+      --orbital-bg: #ffffff;
+      --orbital-border: #334155;
+      --scroll-track: rgba(226, 232, 240, 0.8);
+      --scroll-thumb: rgba(148, 163, 184, 0.8);
+
+      /* Màu phân loại nguyên tố (Light Mode Sáng Rõ) */
+      --metal-bg: linear-gradient(145deg, #eff6ff, #dbeafe);
+      --metal-border: #93c5fd;
+      --metal-text: #1e3a8a;
+      --metal-glow: rgba(37, 99, 235, 0.32);
+
+      --nonmetal-bg: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      --nonmetal-border: #6ee7b7;
+      --nonmetal-text: #065f46;
+      --nonmetal-glow: rgba(16, 185, 129, 0.32);
+
+      --metalloid-bg: linear-gradient(145deg, #fffbeb, #fef3c7);
+      --metalloid-border: #fcd34d;
+      --metalloid-text: #92400e;
+      --metalloid-glow: rgba(245, 158, 11, 0.34);
+
+      --noble-bg: linear-gradient(145deg, #f5f3ff, #ede9fe);
+      --noble-border: #c4b5fd;
+      --noble-text: #5b21b6;
+      --noble-glow: rgba(139, 92, 246, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 20% 0%, var(--bg-grad-1), var(--bg-grad-2) 70%);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.4s var(--spring), color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: var(--font-mono);
+    }
+
+    /* ==================== NỀN AURORA + MẠNG PHÂN TỬ CANVAS ==================== */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: var(--orb-opacity);
+      will-change: transform;
+      transition: opacity 0.4s ease;
+    }
+
+    .orb-1 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 640px;
+      max-height: 640px;
+      background: radial-gradient(circle, #3b82f6, transparent 70%);
+      top: -15%;
+      left: -10%;
+      animation: floatOrb1 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 580px;
+      max-height: 580px;
+      background: radial-gradient(circle, #06b6d4, transparent 70%);
+      top: 25%;
+      right: -12%;
+      animation: floatOrb2 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 560px;
+      max-height: 560px;
+      background: radial-gradient(circle, #8b5cf6, transparent 70%);
+      bottom: -18%;
+      left: 22%;
+      animation: floatOrb3 24s ease-in-out infinite alternate;
+    }
+
+    .orb-4 {
+      width: 34vw;
+      height: 34vw;
+      max-width: 440px;
+      max-height: 440px;
+      background: radial-gradient(circle, #10b981, transparent 70%);
+      bottom: 10%;
+      right: 18%;
+      animation: floatOrb1 28s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(6%, 8%, 0) scale(1.12); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-8%, 6%, 0) scale(0.95); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.98); }
+      100% { transform: translate3d(5%, -9%, 0) scale(1.1); }
+    }
+
+    #molecularCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ==================== GLASSMORPHISM & BỀ MẶT ==================== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background-color 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-header {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .surface-subtle {
+      background: var(--surface-subtle);
+      border: 1px solid var(--glass-border);
+    }
+
+    .themed-input {
+      background: var(--surface-input);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .themed-input::placeholder {
+      color: var(--text-muted);
+    }
+    .themed-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-dim { color: var(--text-muted); }
+
+    /* Hiệu ứng bấm nút mượt */
+    .btn-tactile {
+      transition: transform 0.18s var(--spring), background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, color 0.2s ease;
+    }
+    .btn-tactile:active {
+      transform: scale(0.95);
+    }
+
+    /* ==================== LƯỚI BẢNG TUẦN HOÀN & HIỆU ỨNG ==================== */
     .pt-grid {
       display: grid;
-      grid-template-columns: 36px repeat(18, minmax(56px, 1fr));
-      gap: 4px;
-      min-width: 1080px;
+      grid-template-columns: 38px repeat(18, minmax(56px, 1fr));
+      gap: 5px;
+      min-width: 1090px;
+    }
+
+    .pt-header-group,
+    .pt-header-period {
+      border-radius: 8px;
+      transition: background-color 0.2s var(--spring), color 0.2s ease, transform 0.2s var(--spring), box-shadow 0.2s ease;
+    }
+
+    .pt-header-group.crosshair-active,
+    .pt-header-period.crosshair-active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #38bdf8 !important;
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+    }
+
+    [data-theme="light"] .pt-header-group.crosshair-active,
+    [data-theme="light"] .pt-header-period.crosshair-active {
+      background: rgba(37, 99, 235, 0.14);
+      color: #1d4ed8 !important;
     }
 
     .pt-cell {
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      will-change: transform, opacity, filter;
+      transition:
+        transform 0.28s var(--bounce),
+        box-shadow 0.28s var(--spring),
+        opacity 0.3s ease,
+        filter 0.3s ease,
+        border-color 0.25s ease;
+    }
+
+    /* Vệt ánh sáng lướt chéo (sheen sweep) khi hover */
+    .pt-cell::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -120%;
+      width: 65%;
+      height: 220%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 35%,
+        rgba(255, 255, 255, 0.36) 50%,
+        rgba(255, 255, 255, 0.05) 65%,
+        transparent 100%
+      );
+      transform: rotate(18deg);
+      pointer-events: none;
+      transition: left 0.55s var(--spring);
+    }
+
+    .pt-cell:hover::after {
+      left: 165%;
     }
 
     .pt-cell:hover {
-      transform: translateY(-2px) scale(1.04);
-      z-index: 20;
-      box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.18);
+      transform: translateY(-4px) scale(1.07);
+      z-index: 25;
+    }
+
+    .pt-cell:active {
+      transform: translateY(-1px) scale(0.98);
     }
 
     .pt-cell.dimmed {
-      opacity: 0.2;
-      filter: grayscale(70%);
+      opacity: 0.16;
+      filter: grayscale(80%) blur(0.4px);
+      transform: scale(0.95);
+    }
+    .pt-cell.dimmed:hover {
+      opacity: 0.55;
+      filter: grayscale(20%);
+      transform: translateY(-2px) scale(1.02);
     }
 
     .pt-cell.highlighted {
-      ring: 2px solid #2563eb;
-      box-shadow: 0 0 0 2.5px #2563eb, 0 8px 16px -4px rgba(37, 99, 235, 0.35);
-      z-index: 15;
+      z-index: 18;
+      animation: pulseMatch 1.8s ease-in-out infinite;
     }
 
-    /* Màu phân loại nguyên tố hài hòa, dễ đọc */
+    @keyframes pulseMatch {
+      0%, 100% {
+        box-shadow: 0 0 0 2px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 0 3.5px #38bdf8, 0 0 28px rgba(56, 189, 248, 0.85);
+      }
+    }
+
+    /* Hiệu ứng xuất hiện tuần tự (cascade entrance) */
+    .pt-cell.cascade-in {
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+      animation: cellAppear 0.45s var(--spring) forwards;
+    }
+
+    @keyframes cellAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Phân loại màu & ánh sáng neon khi hover */
     .cat-metal {
-      background: linear-gradient(145deg, #eff6ff, #dbeafe);
-      border-color: #93c5fd;
-      color: #1e3a8a;
+      background: var(--metal-bg);
+      border-color: var(--metal-border);
+      color: var(--metal-text);
     }
+    .cat-metal:hover { box-shadow: 0 10px 26px -4px var(--metal-glow); }
+
     .cat-nonmetal {
-      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
-      border-color: #6ee7b7;
-      color: #065f46;
+      background: var(--nonmetal-bg);
+      border-color: var(--nonmetal-border);
+      color: var(--nonmetal-text);
     }
+    .cat-nonmetal:hover { box-shadow: 0 10px 26px -4px var(--nonmetal-glow); }
+
     .cat-metalloid {
-      background: linear-gradient(145deg, #fffbeb, #fef3c7);
-      border-color: #fcd34d;
-      color: #92400e;
+      background: var(--metalloid-bg);
+      border-color: var(--metalloid-border);
+      color: var(--metalloid-text);
     }
+    .cat-metalloid:hover { box-shadow: 0 10px 26px -4px var(--metalloid-glow); }
+
     .cat-noble {
-      background: linear-gradient(145deg, #f5f3ff, #ede9fe);
-      border-color: #c4b5fd;
-      color: #5b21b6;
+      background: var(--noble-bg);
+      border-color: var(--noble-border);
+      color: var(--noble-text);
+    }
+    .cat-noble:hover { box-shadow: 0 10px 26px -4px var(--noble-glow); }
+
+    /* ==================== CHUYỂN TAB & THẺ BƯỚC MƯỢT ==================== */
+    .tab-panel-enter {
+      animation: tabFadeSlide 0.38s var(--spring) forwards;
+    }
+
+    @keyframes tabFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .step-card-enter {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: stepCascade 0.45s var(--spring) forwards;
+    }
+
+    @keyframes stepCascade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Ô lượng tử (Orbital box) */
     .orbital-box {
-      width: 34px;
-      height: 34px;
-      border: 2px solid #334155;
-      background: #ffffff;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--orbital-border);
+      background: var(--orbital-bg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 16px;
       line-height: 1;
-      border-radius: 6px;
+      border-radius: 8px;
+      opacity: 0;
+      transform: scale(0.65);
+      animation: orbitalPop 0.36s var(--bounce) forwards;
+      transition: transform 0.2s var(--bounce), border-color 0.2s ease;
+    }
+    .orbital-box:hover {
+      transform: translateY(-2px) scale(1.08);
+      border-color: #38bdf8;
     }
 
-    /* Thanh cuộn ngang mượt mà cho bảng tuần hoàn trên màn hình nhỏ */
+    @keyframes orbitalPop {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ==================== MÔ HÌNH BOHR XOAY MƯỢT (SVG) ==================== */
+    @keyframes orbitCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes nucleusPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.7)); }
+      50% { filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.95)); }
+    }
+
+    .bohr-orbit-cw {
+      transform-origin: 120px 120px;
+      animation: orbitCW var(--dur, 12s) linear infinite;
+    }
+    .bohr-orbit-ccw {
+      transform-origin: 120px 120px;
+      animation: orbitCCW var(--dur, 14s) linear infinite;
+    }
+    .bohr-paused .bohr-orbit-cw,
+    .bohr-paused .bohr-orbit-ccw {
+      animation-play-state: paused;
+    }
+    .bohr-nucleus {
+      animation: nucleusPulse 2.6s ease-in-out infinite;
+    }
+
+    /* ==================== MODAL FADE + SCALE MƯỢT MÀ ==================== */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      transition: opacity 0.28s ease, backdrop-filter 0.28s ease;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal-dialog {
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+      transition: transform 0.34s var(--spring), opacity 0.26s ease;
+    }
+    .modal-backdrop.is-open .modal-dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==================== THANH CUỘN HIỆN ĐẠI ==================== */
     .custom-scroll::-webkit-scrollbar {
       height: 8px;
       width: 8px;
     }
     .custom-scroll::-webkit-scrollbar-track {
-      background: #e2e8f0;
+      background: var(--scroll-track);
       border-radius: 9999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: #94a3b8;
+      background: var(--scroll-thumb);
       border-radius: 9999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #64748b;
+      background: #3b82f6;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- NỀN AURORA CHUYỂN ĐỘNG MỀM MẠI -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+  </div>
+  <!-- NỀN MẠNG PHÂN TỬ TƯƠNG TÁC CHUỘT (HTML5 CANVAS) -->
+  <canvas id="molecularCanvas" aria-hidden="true"></canvas>
+
   <!-- HEADER & NHÃN THÔNG TIN NỘP BÀI -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <header class="glass-header sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Tiêu đề chính -->
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-cyan-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg shadow-blue-500/30 shrink-0">
             H10
           </div>
           <div>
-            <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-900 tracking-tight">
+            <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-main tracking-tight">
               STEM HÓA HỌC 10 – BẢNG TUẦN HOÀN TƯƠNG TÁC
             </h1>
-            <p class="text-xs sm:text-sm text-slate-500">
+            <p class="text-xs sm:text-sm text-sub">
               Tra cứu 118 nguyên tố chuẩn IUPAC (GDPT 2018) &amp; Viết cấu hình electron từng bước
             </p>
           </div>
         </div>
 
-        <!-- Thanh nhãn thông tin nộp bài -->
-        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <div class="text-xs sm:text-sm text-slate-700 leading-snug">
-            <span class="font-semibold text-blue-700" id="lblProduct">Bảng Tuần Hoàn Tương Tác</span>
-            <span class="mx-1.5 text-slate-300">|</span>
-            <span class="font-medium" id="lblGroup">Nhóm trình bày - Đặng Duy Bảo</span>
-            <span class="mx-1.5 text-slate-300">–</span>
-            <span class="font-medium" id="lblClass">Lớp 10C07</span>
+        <!-- Thanh nhãn thông tin nộp bài + Nút chuyển Dark/Light Mode -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+          <div class="flex flex-wrap items-center gap-2 surface-subtle rounded-xl px-3 py-2">
+            <div class="text-xs sm:text-sm text-main leading-snug">
+              <span class="font-bold text-blue-500" id="lblProduct">Bảng Tuần Hoàn Tương Tác</span>
+              <span class="mx-1.5 text-dim">|</span>
+              <span class="font-medium" id="lblGroup">Nhóm trình bày - Đặng Duy Bảo</span>
+              <span class="mx-1.5 text-dim">–</span>
+              <span class="font-medium" id="lblClass">Lớp 10C07</span>
+            </div>
+            <button
+              id="btnEditGroup"
+              type="button"
+              class="btn-tactile px-3 py-1.5 text-xs font-semibold rounded-lg surface-subtle text-main hover:border-blue-400 hover:text-blue-400 cursor-pointer"
+            >
+              ✏️ Chỉnh sửa thông tin nhóm
+            </button>
           </div>
+
+          <!-- Nút chuyển Dark / Light Mode -->
           <button
-            id="btnEditGroup"
+            id="themeToggleBtn"
             type="button"
-            class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 transition cursor-pointer"
+            title="Chuyển chế độ Sáng / Tối"
+            class="btn-tactile w-10 h-10 rounded-xl surface-subtle flex items-center justify-center text-lg cursor-pointer hover:border-blue-400 shrink-0"
           >
-            ✏️ Chỉnh sửa thông tin nhóm
+            🌙
           </button>
         </div>
       </div>
 
       <!-- 2 TAB CHỨC NĂNG CHÍNH -->
-      <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3">
+      <div class="mt-3 flex gap-2 border-t border-slate-500/20 pt-3">
         <button
           id="tabBtn1"
           type="button"
-          class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-blue-600 text-white shadow-sm"
+          class="btn-tactile flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
         >
           🧪 1. Bảng Tuần Hoàn Tương Tác (118 nguyên tố)
         </button>
         <button
           id="tabBtn2"
           type="button"
-          class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200"
+          class="btn-tactile flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer surface-subtle text-sub hover:text-main"
         >
           ⚛️ 2. Viết Cấu Hình Electron &amp; Xác Định Vị Trí
         </button>
@@ -165,23 +619,23 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
 
     <!-- ==================== TAB 1: BẢNG TUẦN HOÀN ==================== -->
-    <section id="tabPanel1" class="space-y-4">
+    <section id="tabPanel1" class="space-y-4 tab-panel-enter">
       <!-- Bảng điều khiển Chế độ xem theo cá nhân -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <!-- Tìm kiếm nhanh -->
           <div class="relative flex-1 max-w-md">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-dim">🔍</span>
             <input
               id="searchInput"
               type="text"
               placeholder="Tìm theo Z (1–118), Ký hiệu (Na, Fe, Cl) hoặc Tên..."
-              class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
+              class="themed-input w-full pl-10 pr-9 py-2.5 text-sm rounded-xl"
             />
             <button
               id="clearSearchBtn"
               type="button"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm px-1 cursor-pointer"
+              class="hidden btn-tactile absolute right-2.5 top-1/2 -translate-y-1/2 text-dim hover:text-main text-sm px-1 cursor-pointer"
               title="Xóa tìm kiếm"
             >
               ✕
@@ -190,15 +644,15 @@
 
           <!-- Tùy chọn hiển thị phụ trên từng ô -->
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Hiển thị phụ trên ô:</span>
-            <div class="inline-flex bg-slate-100 p-1 rounded-xl" id="subDisplayGroup">
-              <button type="button" data-sub="mass" class="sub-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-blue-700 shadow-sm cursor-pointer">
+            <span class="text-xs font-semibold text-sub uppercase tracking-wide">Hiển thị phụ trên ô:</span>
+            <div class="inline-flex surface-subtle p-1 rounded-xl" id="subDisplayGroup">
+              <button type="button" data-sub="mass" class="sub-btn btn-tactile px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-sm cursor-pointer">
                 Nguyên tử khối
               </button>
-              <button type="button" data-sub="en" class="sub-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">
+              <button type="button" data-sub="en" class="sub-btn btn-tactile px-3 py-1.5 text-xs font-semibold rounded-lg text-sub hover:text-main cursor-pointer">
                 Độ âm điện
               </button>
-              <button type="button" data-sub="state" class="sub-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">
+              <button type="button" data-sub="state" class="sub-btn btn-tactile px-3 py-1.5 text-xs font-semibold rounded-lg text-sub hover:text-main cursor-pointer">
                 Trạng thái
               </button>
             </div>
@@ -206,58 +660,65 @@
         </div>
 
         <!-- Bộ lọc Phân loại, Khối, Trạng thái -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2.5 border-t border-slate-500/20">
           <!-- Phân loại -->
           <div>
-            <div class="text-xs font-semibold text-slate-500 mb-1.5">Phân loại nguyên tố:</div>
+            <div class="text-xs font-semibold text-sub mb-1.5">Phân loại nguyên tố:</div>
             <div class="flex flex-wrap gap-1.5" id="filterCategory">
-              <button type="button" data-val="all" class="flt-cat px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer">Tất cả</button>
-              <button type="button" data-val="metal" class="flt-cat px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 cursor-pointer">Kim loại</button>
-              <button type="button" data-val="nonmetal" class="flt-cat px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer">Phi kim</button>
-              <button type="button" data-val="metalloid" class="flt-cat px-2.5 py-1 text-xs font-semibold rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">Á kim</button>
-              <button type="button" data-val="noble" class="flt-cat px-2.5 py-1 text-xs font-semibold rounded-lg bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 cursor-pointer">Khí hiếm</button>
+              <button type="button" data-val="all" class="flt-cat btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white cursor-pointer">Tất cả</button>
+              <button type="button" data-val="metal" class="flt-cat btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-500/15 text-blue-400 border border-blue-400/35 hover:bg-blue-500/25 cursor-pointer">Kim loại</button>
+              <button type="button" data-val="nonmetal" class="flt-cat btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-400/35 hover:bg-emerald-500/25 cursor-pointer">Phi kim</button>
+              <button type="button" data-val="metalloid" class="flt-cat btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-amber-500/15 text-amber-400 border border-amber-400/35 hover:bg-amber-500/25 cursor-pointer">Á kim</button>
+              <button type="button" data-val="noble" class="flt-cat btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-violet-500/15 text-violet-400 border border-violet-400/35 hover:bg-violet-500/25 cursor-pointer">Khí hiếm</button>
             </div>
           </div>
 
           <!-- Khối nguyên tố -->
           <div>
-            <div class="text-xs font-semibold text-slate-500 mb-1.5">Khối nguyên tố (s, p, d, f):</div>
+            <div class="text-xs font-semibold text-sub mb-1.5">Khối nguyên tố (s, p, d, f):</div>
             <div class="flex flex-wrap gap-1.5" id="filterBlock">
-              <button type="button" data-val="all" class="flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer">Tất cả</button>
-              <button type="button" data-val="s" class="flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Khối s</button>
-              <button type="button" data-val="p" class="flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Khối p</button>
-              <button type="button" data-val="d" class="flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Khối d</button>
-              <button type="button" data-val="f" class="flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Khối f</button>
+              <button type="button" data-val="all" class="flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white cursor-pointer">Tất cả</button>
+              <button type="button" data-val="s" class="flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer">Khối s</button>
+              <button type="button" data-val="p" class="flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer">Khối p</button>
+              <button type="button" data-val="d" class="flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer">Khối d</button>
+              <button type="button" data-val="f" class="flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer">Khối f</button>
             </div>
           </div>
 
           <!-- Trạng thái ở 25°C -->
           <div>
-            <div class="text-xs font-semibold text-slate-500 mb-1.5">Trạng thái (ở 25°C):</div>
+            <div class="text-xs font-semibold text-sub mb-1.5">Trạng thái (ở 25°C):</div>
             <div class="flex flex-wrap gap-1.5 items-center" id="filterState">
-              <button type="button" data-val="all" class="flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer">Tất cả</button>
-              <button type="button" data-val="Rắn" class="flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Rắn</button>
-              <button type="button" data-val="Lỏng" class="flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Lỏng</button>
-              <button type="button" data-val="Khí" class="flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Khí</button>
-              <button type="button" id="resetFiltersBtn" class="ml-auto text-xs font-semibold text-blue-600 hover:underline cursor-pointer">Đặt lại</button>
+              <button type="button" data-val="all" class="flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white cursor-pointer">Tất cả</button>
+              <button type="button" data-val="Rắn" class="flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer">Rắn</button>
+              <button type="button" data-val="Lỏng" class="flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer">Lỏng</button>
+              <button type="button" data-val="Khí" class="flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer">Khí</button>
+              <button type="button" id="resetFiltersBtn" class="btn-tactile ml-auto text-xs font-semibold text-blue-400 hover:text-blue-300 hover:underline cursor-pointer">Đặt lại</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Chú giải màu & Hướng dẫn -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
+      <!-- Chú giải màu + Bộ đếm trạng thái lọc trực tiếp -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-sub">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-100 border border-blue-400"></span> Kim loại</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-400"></span> Phi kim</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-100 border border-amber-400"></span> Á kim</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-violet-100 border border-violet-400"></span> Khí hiếm</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-500/30 border border-blue-400"></span> Kim loại</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500/30 border border-emerald-400"></span> Phi kim</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-500/30 border border-amber-400"></span> Á kim</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-violet-500/30 border border-violet-400"></span> Khí hiếm</span>
         </div>
-        <div class="text-slate-500 italic">💡 Bấm vào bất kỳ ô nguyên tố nào để xem chi tiết cấu hình, mô hình Bohr &amp; ứng dụng</div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="matchCounter" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-subtle text-xs font-bold text-blue-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Đang hiển thị: 118 / 118 nguyên tố
+          </span>
+          <span class="text-dim italic hidden sm:inline">💡 Di chuột để định vị Chu kỳ–Nhóm, bấm ô để xem chi tiết</span>
+        </div>
       </div>
 
       <!-- Khung Bảng Tuần Hoàn (cuộn ngang trên điện thoại) -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm overflow-x-auto custom-scroll">
+      <div class="glass-card rounded-2xl p-3 sm:p-4 overflow-x-auto custom-scroll">
         <div id="periodicTableContainer" class="pt-grid"></div>
       </div>
     </section>
@@ -265,11 +726,11 @@
     <!-- ==================== TAB 2: VIẾT CẤU HÌNH ELECTRON ==================== -->
     <section id="tabPanel2" class="hidden space-y-5">
       <!-- Khung nhập liệu -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <h2 class="text-lg font-extrabold text-slate-900 mb-1">
+      <div class="glass-card rounded-2xl p-5">
+        <h2 class="text-lg font-extrabold text-main mb-1">
           Công cụ Viết Cấu Hình Electron &amp; Xác Định Vị Trí Nguyên Tố
         </h2>
-        <p class="text-sm text-slate-500 mb-4">
+        <p class="text-sm text-sub mb-4">
           Nhập số hiệu nguyên tử Z (1–118) hoặc ký hiệu hóa học (ví dụ: 17, Cl, 24, Cr, 26, Fe, 29, Cu) để xem lời giải chi tiết theo 3 bước Hóa học 10.
         </p>
 
@@ -278,12 +739,12 @@
             id="configInput"
             type="text"
             placeholder="Nhập Z (1–118) hoặc Ký hiệu (VD: Fe, 26, Cr, 17)..."
-            class="flex-1 px-4 py-3 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+            class="themed-input flex-1 px-4 py-3 text-sm rounded-xl"
             value="26"
           />
           <button
             type="submit"
-            class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+            class="btn-tactile px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-500/25 cursor-pointer"
           >
             Phân tích từng bước →
           </button>
@@ -291,17 +752,17 @@
 
         <!-- Nút ví dụ nhanh -->
         <div class="mt-3 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-500">Ví dụ nhanh:</span>
-          <button type="button" data-sample="11" class="sample-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-100 hover:text-blue-700 transition cursor-pointer">Na (Z=11)</button>
-          <button type="button" data-sample="17" class="sample-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-100 hover:text-blue-700 transition cursor-pointer">Cl (Z=17)</button>
-          <button type="button" data-sample="10" class="sample-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-100 hover:text-blue-700 transition cursor-pointer">Ne (Z=10)</button>
-          <button type="button" data-sample="26" class="sample-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-100 hover:text-blue-700 transition cursor-pointer">Fe (Z=26)</button>
-          <button type="button" data-sample="24" class="sample-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">Cr (Z=24 – Ngoại lệ)</button>
-          <button type="button" data-sample="29" class="sample-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">Cu (Z=29 – Ngoại lệ)</button>
+          <span class="text-xs font-semibold text-sub">Ví dụ nhanh:</span>
+          <button type="button" data-sample="11" class="sample-btn btn-tactile px-3 py-1 rounded-lg text-xs font-semibold surface-subtle text-main hover:border-blue-400 cursor-pointer">Na (Z=11)</button>
+          <button type="button" data-sample="17" class="sample-btn btn-tactile px-3 py-1 rounded-lg text-xs font-semibold surface-subtle text-main hover:border-blue-400 cursor-pointer">Cl (Z=17)</button>
+          <button type="button" data-sample="10" class="sample-btn btn-tactile px-3 py-1 rounded-lg text-xs font-semibold surface-subtle text-main hover:border-blue-400 cursor-pointer">Ne (Z=10)</button>
+          <button type="button" data-sample="26" class="sample-btn btn-tactile px-3 py-1 rounded-lg text-xs font-semibold surface-subtle text-main hover:border-blue-400 cursor-pointer">Fe (Z=26)</button>
+          <button type="button" data-sample="24" class="sample-btn btn-tactile px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-400/35 hover:bg-amber-500/25 cursor-pointer">Cr (Z=24 – Ngoại lệ)</button>
+          <button type="button" data-sample="29" class="sample-btn btn-tactile px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-400/35 hover:bg-amber-500/25 cursor-pointer">Cu (Z=29 – Ngoại lệ)</button>
         </div>
 
         <!-- Thông báo lỗi thân thiện -->
-        <div id="configError" class="hidden mt-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+        <div id="configError" class="hidden mt-3 p-3 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-400 text-sm font-medium"></div>
       </div>
 
       <!-- Kết quả giải 3 bước -->
@@ -310,42 +771,42 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+  <footer class="glass-header border-t border-b-0 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-sub">
       Sản phẩm học tập STEM Hóa học 10 – Chương trình GDPT 2018 • Hoạt động trải nghiệm &amp; Ngày hội STEM Hóa học
     </div>
   </footer>
 
   <!-- ==================== MODAL CHI TIẾT NGUYÊN TỐ ==================== -->
-  <div id="elementModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto custom-scroll shadow-2xl border border-slate-200">
+  <div id="elementModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-3 sm:p-5">
+    <div class="modal-dialog glass-card rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto custom-scroll">
       <div id="modalBody"></div>
     </div>
   </div>
 
   <!-- ==================== MODAL CHỈNH SỬA THÔNG TIN NHÓM ==================== -->
-  <div id="groupModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+  <div id="groupModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/65 flex items-center justify-center p-4">
+    <div class="modal-dialog glass-card rounded-2xl max-w-md w-full p-5">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-slate-900">Thông tin nhãn nộp bài STEM</h3>
-        <button type="button" id="closeGroupModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">✕</button>
+        <h3 class="text-lg font-extrabold text-main">Thông tin nhãn nộp bài STEM</h3>
+        <button type="button" id="closeGroupModal" class="btn-tactile w-8 h-8 rounded-lg surface-subtle text-sub hover:text-main text-lg font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <form id="groupForm" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Tên sản phẩm</label>
-          <input id="inpProduct" type="text" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <label class="block text-xs font-semibold text-sub mb-1">Tên sản phẩm</label>
+          <input id="inpProduct" type="text" required class="themed-input w-full px-3 py-2 text-sm rounded-xl" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Tên nhóm / Tổ</label>
-          <input id="inpGroup" type="text" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <label class="block text-xs font-semibold text-sub mb-1">Tên nhóm / Tổ</label>
+          <input id="inpGroup" type="text" required class="themed-input w-full px-3 py-2 text-sm rounded-xl" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp</label>
-          <input id="inpClass" type="text" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <label class="block text-xs font-semibold text-sub mb-1">Lớp</label>
+          <input id="inpClass" type="text" required class="themed-input w-full px-3 py-2 text-sm rounded-xl" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="cancelGroupModal" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Hủy</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 cursor-pointer">Lưu thông tin</button>
+          <button type="button" id="cancelGroupModal" class="btn-tactile px-4 py-2 text-sm font-semibold rounded-xl surface-subtle text-sub hover:text-main cursor-pointer">Hủy</button>
+          <button type="submit" class="btn-tactile px-4 py-2 text-sm font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-500 shadow-md shadow-blue-500/25 cursor-pointer">Lưu thông tin</button>
         </div>
       </form>
     </div>
@@ -354,11 +815,104 @@
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     /*************************************************************************
+     * 0. NỀN MẠNG PHÂN TỬ CHUYỂN ĐỘNG 60FPS (HTML5 CANVAS)
+     *************************************************************************/
+    function initMolecularBackground() {
+      const canvas = document.getElementById("molecularCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = 0, height = 0;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(68, Math.max(28, Math.floor((width * height) / 26000)));
+        if (particles.length !== count) {
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42,
+            r: Math.random() * 2 + 1.4,
+            hue: [210, 190, 260, 160][Math.floor(Math.random() * 4)]
+          }));
+        }
+      }
+
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", e => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      });
+      window.addEventListener("mouseleave", () => {
+        mouse.active = false;
+      });
+
+      resize();
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+        const linkDist = 135;
+        const mouseDist = 170;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Tương tác nhẹ với chuột
+          if (mouse.active) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouseDist && dist > 1) {
+              const force = (1 - dist / mouseDist) * 0.015;
+              p.x += dx * force;
+              p.y += dy * force;
+            }
+          }
+
+          // Vẽ liên kết giữa các hạt phân tử gần nhau
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < linkDist) {
+              const alpha = (1 - dist / linkDist) * (isDark ? 0.22 : 0.16);
+              ctx.strokeStyle = isDark
+                ? `rgba(96, 165, 250, ${alpha.toFixed(3)})`
+                : `rgba(37, 99, 235, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          // Vẽ hạt phát sáng
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark
+            ? `hsla(${p.hue}, 90%, 72%, 0.65)`
+            : `hsla(${p.hue}, 75%, 48%, 0.45)`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    /*************************************************************************
      * 1. DỮ LIỆU 118 NGUYÊN TỐ CHUẨN IUPAC (GDPT 2018)
-     * Định dạng: [Z, Ký hiệu, Tên IUPAC (+ tên quen thuộc), Nguyên tử khối,
-     *            Độ âm điện (null nếu chưa xác định), Phân loại, Trạng thái 25°C,
-     *            Chu kỳ, Cột (1-18, Lanthanide/Actinide dùng cột riêng), Khối]
-     * Phân loại: 'metal' | 'nonmetal' | 'metalloid' | 'noble'
      *************************************************************************/
     const RAW_ELEMENTS = [
       [1,"H","Hydrogen",1.008,2.20,"nonmetal","Khí",1,1,"s"],
@@ -518,7 +1072,6 @@
       92: "Nhiên liệu cho các lò phản ứng hạt nhân phát điện."
     };
 
-    // Tên nhóm chuẩn theo cột 1–18
     const GROUP_NAMES = {
       1:"IA", 2:"IIA", 3:"IIIB", 4:"IVB", 5:"VB", 6:"VIB", 7:"VIIB",
       8:"VIIIB", 9:"VIIIB", 10:"VIIIB", 11:"IB", 12:"IIB",
@@ -551,11 +1104,9 @@
       ["7s", 2], ["5f", 14], ["6d", 10], ["7p", 6]
     ];
 
-    const SUBSHELL_MAX = { s: 2, p: 6, d: 10, f: 14 };
     const SUBSHELL_ORBITALS = { s: 1, p: 3, d: 5, f: 7 };
     const L_ORDER = { s: 0, p: 1, d: 2, f: 3 };
 
-    // 20 trường hợp ngoại lệ bền vững ở trạng thái cơ bản
     const EXCEPTIONS = {
       24: { overrides: { "3d": 5, "4s": 1 }, note: "Bán bão hòa phân lớp 3d⁵ (chuyển 1e từ 4s sang 3d để đạt trạng thái bền hơn)." },
       29: { overrides: { "3d": 10, "4s": 1 }, note: "Bão hòa phân lớp 3d¹⁰ (chuyển 1e từ 4s sang 3d để đạt trạng thái bền hơn)." },
@@ -588,8 +1139,19 @@
       { z: 2, sym: "He" }
     ];
 
+    function getNobleCoreMap(coreZ) {
+      let rem = coreZ;
+      const m = {};
+      for (const [sub, cap] of KLECHKOWSKI_ORDER) {
+        if (rem <= 0) break;
+        const take = Math.min(rem, cap);
+        m[sub] = take;
+        rem -= take;
+      }
+      return m;
+    }
+
     function getElectronData(z) {
-      // 1. Điền theo quy tắc Klechkowski thuần
       let rem = z;
       const klechMap = {};
       const klechList = [];
@@ -601,21 +1163,16 @@
         rem -= take;
       }
 
-      // 2. Áp dụng ngoại lệ nếu có
       const finalMap = { ...klechMap };
       let exceptionNote = null;
       if (EXCEPTIONS[z]) {
         exceptionNote = EXCEPTIONS[z].note;
         for (const [sub, val] of Object.entries(EXCEPTIONS[z].overrides)) {
-          if (val === 0) {
-            delete finalMap[sub];
-          } else {
-            finalMap[sub] = val;
-          }
+          if (val === 0) delete finalMap[sub];
+          else finalMap[sub] = val;
         }
       }
 
-      // 3. Sắp xếp theo thứ tự lớp vỏ (n tăng dần, rồi s -> p -> d -> f)
       const sortedSubshells = Object.entries(finalMap)
         .filter(([, count]) => count > 0)
         .sort((a, b) => {
@@ -624,31 +1181,24 @@
           return nA !== nB ? nA - nB : lA - lB;
         });
 
-      // 4. Tính số electron trên từng lớp vỏ (n = 1..maxN)
       const maxN = Math.max(...sortedSubshells.map(([sub]) => parseInt(sub[0], 10)));
       const shells = Array(maxN).fill(0);
       for (const [sub, count] of sortedSubshells) {
-        const n = parseInt(sub[0], 10);
-        shells[n - 1] += count;
+        shells[parseInt(sub[0], 10) - 1] += count;
       }
 
-      // 5. Tạo chuỗi HTML có số mũ (1s<sup>2</sup>...)
       const formatSub = ([sub, count]) => `${sub}<sup>${count}</sup>`;
       const klechHtml = klechList.map(formatSub).join(" ");
       const fullHtml = sortedSubshells.map(formatSub).join(" ");
 
-      // 6. Tạo cấu hình viết gọn dùng lõi khí hiếm gần nhất
       let shortHtml = fullHtml;
-      let coreSym = null;
       const core = NOBLE_CORES.find(c => c.z < z);
       if (core) {
-        coreSym = core.sym;
         const coreData = getNobleCoreMap(core.z);
         const outerSubs = sortedSubshells.filter(([sub]) => !coreData[sub]);
         shortHtml = `[${core.sym}] ` + outerSubs.map(formatSub).join(" ");
       }
 
-      // 7. Xác định các phân lớp hóa trị để vẽ ô lượng tử
       const valenceSubs = sortedSubshells.filter(([sub]) => {
         const n = parseInt(sub[0], 10);
         const l = sub[1];
@@ -657,7 +1207,6 @@
         if (n === maxN - 2 && l === "f" && finalMap[sub] < 14) return true;
         return false;
       });
-      // Đảm bảo nếu là Cu, Ag, Au, Zn, Cd, Hg... vẫn hiển thị lớp ngoài cùng đẹp mắt
       const orbitalSubs = valenceSubs.length > 0 ? valenceSubs : sortedSubshells.slice(-2);
 
       return {
@@ -673,19 +1222,6 @@
       };
     }
 
-    function getNobleCoreMap(coreZ) {
-      let rem = coreZ;
-      const m = {};
-      for (const [sub, cap] of KLECHKOWSKI_ORDER) {
-        if (rem <= 0) break;
-        const take = Math.min(rem, cap);
-        m[sub] = take;
-        rem -= take;
-      }
-      return m;
-    }
-
-    // Dựng danh sách đối tượng 118 nguyên tố hoàn chỉnh
     const ELEMENTS = RAW_ELEMENTS.map(row => {
       const [z, sym, name, mass, en, cat, state, period, col, block] = row;
       const eData = getElectronData(z);
@@ -708,41 +1244,61 @@
     const ELEMENTS_BY_Z = Object.fromEntries(ELEMENTS.map(e => [e.z, e]));
 
     /*************************************************************************
-     * 3. HÀM TẠO MÔ HÌNH NGUYÊN TỬ BOHR (SVG) & SƠ ĐỒ Ô LƯỢNG TỬ
+     * 3. MÔ HÌNH NGUYÊN TỬ BOHR XOAY MƯỢT (SVG) & SƠ ĐỒ Ô LƯỢNG TỬ
      *************************************************************************/
-    function buildBohrSVG(el) {
+    function buildBohrSVG(el, compact = false) {
       const shells = el.eData.shells;
       const size = 240;
-      const cx = size / 2;
-      const cy = size / 2;
+      const cx = 120;
+      const cy = 120;
       const maxR = 104;
       const minR = 28;
       const step = shells.length > 1 ? (maxR - minR) / (shells.length - 1) : 0;
+      const clsSize = compact ? "w-24 h-24 shrink-0" : "w-52 h-52 sm:w-56 sm:h-56 mx-auto";
 
-      let svg = `<svg viewBox="0 0 ${size} ${size}" class="w-52 h-52 sm:w-56 sm:h-56 mx-auto">`;
-      // Vòng lớp vỏ và các hạt electron
+      let svg = `<svg viewBox="0 0 ${size} ${size}" class="${clsSize} overflow-visible">`;
+      svg += `
+        <defs>
+          <radialGradient id="nucGrad_${el.z}_${compact ? 'c' : 'f'}" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#60a5fa" />
+            <stop offset="100%" stop-color="#1d4ed8" />
+          </radialGradient>
+        </defs>
+      `;
+
       shells.forEach((count, idx) => {
         const r = shells.length === 1 ? 56 : minR + idx * step;
         const isOuter = idx === shells.length - 1;
-        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${isOuter ? '#2563eb' : '#cbd5e1'}" stroke-width="${isOuter ? '1.8' : '1.2'}" stroke-dasharray="${isOuter ? 'none' : '3 2'}" />`;
+        const dur = (7 + idx * 3.8).toFixed(1);
+        const dirClass = idx % 2 === 0 ? "bohr-orbit-cw" : "bohr-orbit-ccw";
 
+        // Vòng quỹ đạo cố định
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${isOuter ? '#38bdf8' : 'rgba(148,163,184,0.38)'}" stroke-width="${isOuter ? '1.8' : '1.15'}" stroke-dasharray="${isOuter ? 'none' : '3 3'}" />`;
+
+        // Nhóm các hạt electron xoay trên quỹ đạo
+        svg += `<g class="${dirClass}" style="--dur:${dur}s">`;
         for (let i = 0; i < count; i++) {
           const angle = (2 * Math.PI * i) / count - Math.PI / 2;
           const ex = cx + r * Math.cos(angle);
           const ey = cy + r * Math.sin(angle);
-          svg += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${shells.length >= 6 ? 2.8 : 3.5}" fill="${isOuter ? '#2563eb' : '#64748b'}" />`;
+          const er = shells.length >= 6 ? 3 : 3.8;
+          svg += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="${er}" fill="${isOuter ? '#38bdf8' : '#94a3b8'}" />`;
         }
+        svg += `</g>`;
       });
 
-      // Hạt nhân (+Z)
-      svg += `<circle cx="${cx}" cy="${cy}" r="18" fill="#1e40af" />`;
-      svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">+${el.z}</text>`;
+      // Hạt nhân (+Z) phát sáng nhịp nhàng
+      svg += `<g class="bohr-nucleus">`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="18" fill="url(#nucGrad_${el.z}_${compact ? 'c' : 'f'})" />`;
+      svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">+${el.z}</text>`;
+      svg += `</g>`;
       svg += `</svg>`;
       return svg;
     }
 
     function buildOrbitalHTML(orbitalSubs) {
       let totalUnpaired = 0;
+      let boxIndex = 0;
       let html = `<div class="flex flex-wrap gap-4 items-end">`;
 
       for (const [sub, count] of orbitalSubs) {
@@ -750,7 +1306,6 @@
         const numBoxes = SUBSHELL_ORBITALS[type];
         const boxes = Array.from({ length: numBoxes }, () => ({ up: false, down: false }));
 
-        // Quy tắc Hund: điền mũi tên lên vào từng ô trước, sau đó mới ghép đôi mũi tên xuống
         let rem = count;
         for (let i = 0; i < numBoxes && rem > 0; i++) {
           boxes[i].up = true;
@@ -766,18 +1321,20 @@
         });
 
         html += `<div class="flex flex-col items-center gap-1.5">`;
-        html += `<div class="flex gap-1">`;
+        html += `<div class="flex gap-1.5">`;
         boxes.forEach(b => {
           let arrows = "";
           if (b.up && b.down) {
-            arrows = `<span class="text-blue-700">↑</span><span class="text-rose-600">↓</span>`;
+            arrows = `<span class="text-blue-500">↑</span><span class="text-rose-500">↓</span>`;
           } else if (b.up) {
-            arrows = `<span class="text-blue-700">↑</span>`;
+            arrows = `<span class="text-blue-500">↑</span>`;
           }
-          html += `<div class="orbital-box">${arrows}</div>`;
+          const delay = (boxIndex * 45).toFixed(0);
+          boxIndex++;
+          html += `<div class="orbital-box" style="animation-delay:${delay}ms">${arrows}</div>`;
         });
         html += `</div>`;
-        html += `<span class="text-xs font-bold text-slate-700">${sub}<sup>${count}</sup></span>`;
+        html += `<span class="text-xs font-bold font-mono-code text-sub">${sub}<sup>${count}</sup></span>`;
         html += `</div>`;
       }
 
@@ -811,14 +1368,15 @@
     }
 
     /*************************************************************************
-     * 4. RENDER BẢNG TUẦN HOÀN & BỘ LỌC CÁ NHÂN HÓA (TAB 1)
+     * 4. RENDER BẢNG TUẦN HOÀN, CROSSHAIR & BỘ LỌC CÁ NHÂN HÓA (TAB 1)
      *************************************************************************/
     const state = {
       search: "",
       cat: "all",
       block: "all",
       physState: "all",
-      subDisplay: "mass" // 'mass' | 'en' | 'state'
+      subDisplay: "mass",
+      hasCascaded: false
     };
 
     function renderPeriodicTable() {
@@ -826,99 +1384,110 @@
       let html = "";
 
       // Hàng tiêu đề nhóm (1–18 & IA–VIIIA / IB–VIIIB)
-      html += `<div class="flex items-center justify-center text-[10px] font-bold text-slate-400">CK\\N</div>`;
+      html += `<div class="flex items-center justify-center text-[10px] font-bold text-dim">CK\\N</div>`;
       for (let c = 1; c <= 18; c++) {
         html += `
-          <div class="text-center pb-1">
-            <div class="text-[11px] font-extrabold text-slate-700">${GROUP_NAMES[c]}</div>
-            <div class="text-[10px] text-slate-400">${c}</div>
+          <div class="pt-header-group text-center py-1" data-col="${c}">
+            <div class="text-[11px] font-extrabold text-main">${GROUP_NAMES[c]}</div>
+            <div class="text-[10px] text-dim">${c}</div>
           </div>
         `;
       }
 
       // 7 Chu kỳ chính
       for (let p = 1; p <= 7; p++) {
-        html += `<div class="flex items-center justify-center text-xs font-extrabold text-slate-500">${p}</div>`;
+        html += `<div class="pt-header-period flex items-center justify-center text-xs font-extrabold text-sub" data-period="${p}">${p}</div>`;
 
         for (let c = 1; c <= 18; c++) {
-          // Ô đánh dấu họ Lanthanide (57-71) và Actinide (89-103) tại cột 3
           if (p === 6 && c === 3) {
             html += `
-              <div class="rounded-lg border border-dashed border-blue-300 bg-blue-50/60 flex flex-col items-center justify-center p-1 text-center text-[10px] font-bold text-blue-700">
+              <div class="rounded-lg border border-dashed border-blue-400/50 bg-blue-500/10 flex flex-col items-center justify-center p-1 text-center text-[10px] font-bold text-blue-400">
                 <span>57–71</span>
-                <span class="text-[9px] font-normal">La–Lu</span>
+                <span class="text-[9px] font-normal opacity-80">La–Lu</span>
               </div>
             `;
             continue;
           }
           if (p === 7 && c === 3) {
             html += `
-              <div class="rounded-lg border border-dashed border-indigo-300 bg-indigo-50/60 flex flex-col items-center justify-center p-1 text-center text-[10px] font-bold text-indigo-700">
+              <div class="rounded-lg border border-dashed border-indigo-400/50 bg-indigo-500/10 flex flex-col items-center justify-center p-1 text-center text-[10px] font-bold text-indigo-400">
                 <span>89–103</span>
-                <span class="text-[9px] font-normal">Ac–Lr</span>
+                <span class="text-[9px] font-normal opacity-80">Ac–Lr</span>
               </div>
             `;
             continue;
           }
 
           const el = ELEMENTS.find(e => e.period === p && e.col === c && !e.isLanthanide && !e.isActinide);
-          if (!el) {
-            html += `<div></div>`;
-          } else {
-            html += renderElementCell(el);
-          }
+          if (!el) html += `<div></div>`;
+          else html += renderElementCell(el);
         }
       }
 
-      // Khoảng ngăn cách trước 2 hàng f-block
       html += `<div class="col-span-19 h-3"></div>`;
 
       // Hàng Lanthanide (57–71)
-      html += `<div class="col-span-4 flex items-center justify-end pr-2 text-[11px] font-bold text-blue-700">Họ Lanthanide (CK 6, IIIB) →</div>`;
+      html += `<div class="col-span-4 flex items-center justify-end pr-2 text-[11px] font-bold text-blue-400">Họ Lanthanide (CK 6, IIIB) →</div>`;
       for (let z = 57; z <= 71; z++) {
         html += renderElementCell(ELEMENTS_BY_Z[z]);
       }
 
       // Hàng Actinide (89–103)
-      html += `<div class="col-span-4 flex items-center justify-end pr-2 text-[11px] font-bold text-indigo-700">Họ Actinide (CK 7, IIIB) →</div>`;
+      html += `<div class="col-span-4 flex items-center justify-end pr-2 text-[11px] font-bold text-indigo-400">Họ Actinide (CK 7, IIIB) →</div>`;
       for (let z = 89; z <= 103; z++) {
         html += renderElementCell(ELEMENTS_BY_Z[z]);
       }
 
       container.innerHTML = html;
 
-      // Gắn sự kiện click mở Modal chi tiết
+      // Gắn sự kiện click + crosshair hover
       container.querySelectorAll(".pt-cell").forEach(cell => {
-        cell.addEventListener("click", () => {
-          const z = parseInt(cell.dataset.z, 10);
-          openElementModal(z);
-        });
+        const z = parseInt(cell.dataset.z, 10);
+        const el = ELEMENTS_BY_Z[z];
+
+        cell.addEventListener("click", () => openElementModal(z));
+        cell.addEventListener("mouseenter", () => setCrosshair(el.period, el.col));
+        cell.addEventListener("mouseleave", clearCrosshair);
       });
 
+      state.hasCascaded = true;
       applyFilters();
+    }
+
+    function setCrosshair(period, col) {
+      clearCrosshair();
+      const pEl = document.querySelector(`.pt-header-period[data-period="${period}"]`);
+      const cEl = document.querySelector(`.pt-header-group[data-col="${col}"]`);
+      if (pEl) pEl.classList.add("crosshair-active");
+      if (cEl) cEl.classList.add("crosshair-active");
+    }
+
+    function clearCrosshair() {
+      document.querySelectorAll(".crosshair-active").forEach(el => el.classList.remove("crosshair-active"));
     }
 
     function renderElementCell(el) {
       let subVal = el.mass;
-      if (state.subDisplay === "en") {
-        subVal = el.en !== null ? `χ=${el.en}` : "—";
-      } else if (state.subDisplay === "state") {
-        subVal = el.state;
-      }
+      if (state.subDisplay === "en") subVal = el.en !== null ? `χ=${el.en}` : "—";
+      else if (state.subDisplay === "state") subVal = el.state;
 
       const shortName = el.name.split(" (")[0];
+      const cascadeCls = !state.hasCascaded ? "cascade-in" : "";
+      const delayStyle = !state.hasCascaded ? `style="animation-delay:${Math.min(el.z * 6, 650)}ms"` : "";
+
       return `
         <button
           type="button"
           data-z="${el.z}"
-          class="pt-cell ${CAT_CLASSES[el.cat]} rounded-lg border p-1.5 text-left flex flex-col justify-between min-h-[64px] cursor-pointer focus:outline-none"
+          ${delayStyle}
+          class="pt-cell ${cascadeCls} ${CAT_CLASSES[el.cat]} rounded-xl border p-1.5 text-left flex flex-col justify-between min-h-[66px] cursor-pointer focus:outline-none"
           title="${el.z} - ${el.name}"
         >
           <div class="flex items-center justify-between w-full leading-none">
-            <span class="text-[10px] font-bold opacity-80">${el.z}</span>
-            <span class="text-[9px] font-semibold uppercase opacity-60">${el.block}</span>
+            <span class="text-[10px] font-bold opacity-85">${el.z}</span>
+            <span class="text-[9px] font-semibold uppercase opacity-65">${el.block}</span>
           </div>
-          <div class="text-base font-extrabold leading-tight text-center">${el.sym}</div>
+          <div class="text-base font-extrabold leading-tight text-center tracking-tight">${el.sym}</div>
           <div class="text-[9px] truncate w-full text-center opacity-85 leading-tight">${shortName}</div>
           <div class="text-[9px] font-semibold text-center opacity-75 leading-none mt-0.5">${subVal}</div>
         </button>
@@ -928,6 +1497,7 @@
     function applyFilters() {
       const q = state.search.trim().toLowerCase();
       const cells = document.querySelectorAll(".pt-cell");
+      let matchCount = 0;
 
       cells.forEach(cell => {
         const el = ELEMENTS_BY_Z[parseInt(cell.dataset.z, 10)];
@@ -947,14 +1517,30 @@
           if (!searchMatch) match = false;
         }
 
+        if (match) matchCount++;
         cell.classList.toggle("dimmed", !match);
         cell.classList.toggle("highlighted", Boolean(q && searchMatch && match));
       });
+
+      const counter = document.getElementById("matchCounter");
+      if (counter) {
+        counter.innerHTML = `<span class="w-2 h-2 rounded-full ${matchCount > 0 ? 'bg-emerald-400 animate-pulse' : 'bg-rose-400'}"></span> Đang hiển thị: ${matchCount} / 118 nguyên tố`;
+      }
     }
 
     /*************************************************************************
-     * 5. MODAL CHI TIẾT NGUYÊN TỐ
+     * 5. MODAL CHI TIẾT NGUYÊN TỐ (MƯỢT + PLAY/PAUSE BOHR)
      *************************************************************************/
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add("is-open");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove("is-open");
+    }
+
     function openElementModal(z) {
       const el = ELEMENTS_BY_Z[z];
       if (!el) return;
@@ -966,75 +1552,80 @@
       const modalBody = document.getElementById("modalBody");
       modalBody.innerHTML = `
         <!-- Header Modal -->
-        <div class="p-5 border-b border-slate-200 flex items-start justify-between gap-4 ${CAT_CLASSES[el.cat]} rounded-t-2xl">
+        <div class="p-5 border-b border-slate-500/20 flex items-start justify-between gap-4 ${CAT_CLASSES[el.cat]} rounded-t-2xl">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/90 border border-white shadow-sm flex flex-col items-center justify-center shrink-0">
-              <span class="text-xs font-bold text-slate-500">Z = ${el.z}</span>
-              <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-none">${el.sym}</span>
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-950/25 backdrop-blur-md border border-white/25 shadow-inner flex flex-col items-center justify-center shrink-0">
+              <span class="text-xs font-bold opacity-85">Z = ${el.z}</span>
+              <span class="text-2xl sm:text-3xl font-extrabold leading-none">${el.sym}</span>
             </div>
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${el.name}</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold">${el.name}</h2>
               <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs font-semibold">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/85 text-slate-800">${CAT_LABELS[el.cat]}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/85 text-slate-800">Trạng thái (25°C): ${el.state}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white/85 text-slate-800">NTK: ${el.mass} amu</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20">${CAT_LABELS[el.cat]}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20">Trạng thái (25°C): ${el.state}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20">NTK: ${el.mass} amu</span>
               </div>
             </div>
           </div>
-          <button type="button" id="closeElementModal" class="w-9 h-9 rounded-xl bg-white/80 hover:bg-white text-slate-700 font-bold text-lg flex items-center justify-center cursor-pointer shrink-0">✕</button>
+          <button type="button" id="closeElementModal" class="btn-tactile w-9 h-9 rounded-xl bg-black/20 hover:bg-black/35 font-bold text-lg flex items-center justify-center cursor-pointer shrink-0">✕</button>
         </div>
 
         <!-- Nội dung chi tiết -->
         <div class="p-5 space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-            <!-- Mô hình Bohr SVG -->
-            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 text-center">
-              <div class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Mô hình nguyên tử Bohr</div>
-              ${buildBohrSVG(el)}
-              <div class="text-xs font-semibold text-slate-700 mt-1">Phân bố lớp vỏ: ${shellText}</div>
+            <!-- Mô hình Bohr SVG xoay mượt + Play/Pause -->
+            <div id="bohrWrapper" class="surface-subtle rounded-2xl p-4 text-center relative">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-sub uppercase tracking-wide">Mô hình nguyên tử Bohr</span>
+                <button type="button" id="toggleBohrBtn" class="btn-tactile px-2.5 py-1 rounded-lg surface-subtle text-[11px] font-bold text-blue-400 hover:border-blue-400 cursor-pointer">
+                  ⏸ Tạm dừng
+                </button>
+              </div>
+              ${buildBohrSVG(el, false)}
+              <div class="text-xs font-semibold text-sub mt-1">Phân bố lớp vỏ: <span class="text-main">${shellText}</span></div>
             </div>
 
             <!-- Vị trí trong Bảng tuần hoàn -->
             <div class="space-y-3">
-              <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">📍 Vị trí trong Bảng tuần hoàn</h3>
+              <h3 class="text-sm font-extrabold text-main uppercase tracking-wide">📍 Vị trí trong Bảng tuần hoàn</h3>
               <div class="grid grid-cols-2 gap-2.5 text-sm">
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <div class="text-xs text-slate-500">Ô nguyên tố</div>
-                  <div class="font-extrabold text-slate-900">Ô số ${el.z}</div>
+                <div class="p-3 rounded-xl surface-subtle">
+                  <div class="text-xs text-sub">Ô nguyên tố</div>
+                  <div class="font-extrabold text-main">Ô số ${el.z}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <div class="text-xs text-slate-500">Chu kỳ (= số lớp e)</div>
-                  <div class="font-extrabold text-slate-900">Chu kỳ ${el.period}</div>
+                <div class="p-3 rounded-xl surface-subtle">
+                  <div class="text-xs text-sub">Chu kỳ (= số lớp e)</div>
+                  <div class="font-extrabold text-main">Chu kỳ ${el.period}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <div class="text-xs text-slate-500">Nhóm</div>
-                  <div class="font-extrabold text-slate-900">${el.groupDisplay}</div>
+                <div class="p-3 rounded-xl surface-subtle">
+                  <div class="text-xs text-sub">Nhóm</div>
+                  <div class="font-extrabold text-main">${el.groupDisplay}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <div class="text-xs text-slate-500">Khối / Lớp ngoài cùng</div>
-                  <div class="font-extrabold text-slate-900">Khối ${el.block} • ${el.eData.outerElectrons}e</div>
+                <div class="p-3 rounded-xl surface-subtle">
+                  <div class="text-xs text-sub">Khối / Lớp ngoài cùng</div>
+                  <div class="font-extrabold text-main">Khối ${el.block} • ${el.eData.outerElectrons}e</div>
                 </div>
               </div>
-              <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between text-sm">
-                <span class="text-blue-900 font-semibold">Độ âm điện (Pauling):</span>
-                <span class="font-extrabold text-blue-700">${el.en !== null ? el.en : "Chưa xác định"}</span>
+              <div class="p-3 rounded-xl bg-blue-500/15 border border-blue-400/35 flex items-center justify-between text-sm">
+                <span class="text-blue-400 font-semibold">Độ âm điện (Pauling):</span>
+                <span class="font-extrabold text-main">${el.en !== null ? el.en : "Chưa xác định"}</span>
               </div>
             </div>
           </div>
 
           <!-- Cấu hình Electron -->
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">⚛️ Cấu hình Electron</div>
+          <div class="p-4 rounded-2xl surface-subtle space-y-2">
+            <div class="text-xs font-bold text-sub uppercase tracking-wide">⚛️ Cấu hình Electron</div>
             <div class="text-sm">
-              <span class="font-semibold text-slate-600">Đầy đủ:</span>
-              <span class="font-mono font-bold text-slate-900 ml-1">${el.eData.fullHtml}</span>
+              <span class="font-semibold text-sub">Đầy đủ:</span>
+              <span class="font-mono-code font-bold text-main ml-1">${el.eData.fullHtml}</span>
             </div>
             <div class="text-sm">
-              <span class="font-semibold text-slate-600">Viết gọn:</span>
-              <span class="font-mono font-bold text-blue-700 ml-1">${el.eData.shortHtml}</span>
+              <span class="font-semibold text-sub">Viết gọn:</span>
+              <span class="font-mono-code font-bold text-blue-400 ml-1">${el.eData.shortHtml}</span>
             </div>
             ${el.eData.exceptionNote ? `
-              <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+              <div class="mt-2 p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-xs text-amber-400 font-medium">
                 ⚠️ <strong>Lưu ý ngoại lệ bền vững:</strong> ${el.eData.exceptionNote}
               </div>
             ` : ""}
@@ -1042,23 +1633,23 @@
 
           <!-- Tính chất & Ứng dụng -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-              <h4 class="text-xs font-extrabold text-emerald-900 uppercase tracking-wide mb-1.5">🔬 Tính chất hóa học đặc trưng</h4>
-              <p class="text-sm text-slate-700 leading-relaxed">${getChemicalTendency(el)}</p>
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+              <h4 class="text-xs font-extrabold text-emerald-400 uppercase tracking-wide mb-1.5">🔬 Tính chất hóa học đặc trưng</h4>
+              <p class="text-sm text-main leading-relaxed opacity-90">${getChemicalTendency(el)}</p>
             </div>
-            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-              <h4 class="text-xs font-extrabold text-indigo-900 uppercase tracking-wide mb-1.5">🌍 Ứng dụng thực tiễn</h4>
-              <p class="text-sm text-slate-700 leading-relaxed">${getApplicationText(el)}</p>
+            <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-400/30">
+              <h4 class="text-xs font-extrabold text-indigo-400 uppercase tracking-wide mb-1.5">🌍 Ứng dụng thực tiễn</h4>
+              <p class="text-sm text-main leading-relaxed opacity-90">${getApplicationText(el)}</p>
             </div>
           </div>
 
           <!-- Nút chuyển sang Tab 2 -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
-            <span class="text-xs text-slate-500">Muốn xem sơ đồ ô lượng tử (↑ ↓) và cách suy ra vị trí từng bước?</span>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-500/20">
+            <span class="text-xs text-sub">Muốn xem sơ đồ ô lượng tử (↑ ↓) và cách suy ra vị trí từng bước?</span>
             <button
               type="button"
               id="jumpToStepBtn"
-              class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+              class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-md shadow-blue-500/25 cursor-pointer"
             >
               Xem giải thích cấu hình từng bước →
             </button>
@@ -1066,19 +1657,23 @@
         </div>
       `;
 
-      document.getElementById("elementModal").classList.remove("hidden");
+      openModal("elementModal");
 
-      document.getElementById("closeElementModal").addEventListener("click", closeElementModal);
+      document.getElementById("closeElementModal").addEventListener("click", () => closeModal("elementModal"));
+
+      const toggleBohrBtn = document.getElementById("toggleBohrBtn");
+      const bohrWrapper = document.getElementById("bohrWrapper");
+      toggleBohrBtn.addEventListener("click", () => {
+        const paused = bohrWrapper.classList.toggle("bohr-paused");
+        toggleBohrBtn.textContent = paused ? "▶ Tiếp tục" : "⏸ Tạm dừng";
+      });
+
       document.getElementById("jumpToStepBtn").addEventListener("click", () => {
-        closeElementModal();
+        closeModal("elementModal");
         switchTab(2);
         document.getElementById("configInput").value = el.z;
         renderStepByStep(el);
       });
-    }
-
-    function closeElementModal() {
-      document.getElementById("elementModal").classList.add("hidden");
     }
 
     /*************************************************************************
@@ -1087,10 +1682,7 @@
     function findElementByQuery(raw) {
       const q = raw.trim();
       if (!q) return null;
-      if (/^\d+$/.test(q)) {
-        const z = parseInt(q, 10);
-        return ELEMENTS_BY_Z[z] || null;
-      }
+      if (/^\d+$/.test(q)) return ELEMENTS_BY_Z[parseInt(q, 10)] || null;
       const low = q.toLowerCase();
       return (
         ELEMENTS.find(e => e.sym.toLowerCase() === low) ||
@@ -1115,48 +1707,48 @@
         : `Electron cuối cùng điền vào phân lớp <strong>d</strong> → thuộc <strong>Nhóm B</strong>. Dựa vào tổng số electron hóa trị (phân lớp (n-1)d và ns) → <strong>Nhóm ${el.groupName}</strong>.`;
 
       outBox.innerHTML = `
-        <!-- Banner tóm tắt nguyên tố -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-14 h-14 rounded-2xl ${CAT_CLASSES[el.cat]} border flex flex-col items-center justify-center shrink-0">
-              <span class="text-[10px] font-bold">Z=${el.z}</span>
-              <span class="text-xl font-extrabold leading-none">${el.sym}</span>
-            </div>
+        <!-- Banner tóm tắt nguyên tố + Mô hình Bohr thu gọn -->
+        <div class="step-card-enter glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="animation-delay:0ms">
+          <div class="flex items-center gap-4">
+            ${buildBohrSVG(el, true)}
             <div>
-              <h3 class="text-lg font-extrabold text-slate-900">${el.name}</h3>
-              <p class="text-xs sm:text-sm text-slate-500">Số hiệu nguyên tử Z = ${el.z} • ${CAT_LABELS[el.cat]} • Khối ${el.block}</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${CAT_CLASSES[el.cat]} border">Z = ${el.z} • ${el.sym}</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-main">${el.name}</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-sub mt-1">${CAT_LABELS[el.cat]} • Khối ${el.block} • ${el.eData.maxN} lớp electron (${el.eData.shells.join(" / ")})</p>
             </div>
           </div>
           <button
             type="button"
             onclick="openElementModal(${el.z})"
-            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-bold transition cursor-pointer"
+            class="btn-tactile px-4 py-2 rounded-xl surface-subtle hover:border-blue-400 text-main text-xs font-bold cursor-pointer"
           >
-            Xem mô hình Bohr &amp; Chi tiết
+            Xem mô hình Bohr lớn &amp; Chi tiết
           </button>
         </div>
 
         <!-- BƯỚC 1 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="step-card-enter glass-card rounded-2xl p-5 space-y-3" style="animation-delay:90ms">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">1</span>
-            <h4 class="text-base font-extrabold text-slate-900">Bước 1: Viết cấu hình electron (Quy tắc Klechkowski)</h4>
+            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shadow">1</span>
+            <h4 class="text-base font-extrabold text-main">Bước 1: Viết cấu hình electron (Quy tắc Klechkowski)</h4>
           </div>
-          <div class="space-y-2 text-sm pl-0 sm:pl-9">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-xs font-semibold text-slate-500 mb-1">Điền ${el.z} electron theo thứ tự mức năng lượng tăng dần:</div>
-              <div class="font-mono font-semibold text-slate-800">${el.eData.klechHtml}</div>
+          <div class="space-y-2.5 text-sm pl-0 sm:pl-9">
+            <div class="p-3 rounded-xl surface-subtle">
+              <div class="text-xs font-semibold text-sub mb-1">Điền ${el.z} electron theo thứ tự mức năng lượng tăng dần:</div>
+              <div class="font-mono-code font-semibold text-main">${el.eData.klechHtml}</div>
             </div>
-            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
-              <div class="text-xs font-semibold text-blue-700 mb-1">Sắp xếp lại theo từng lớp vỏ (Cấu hình đầy đủ):</div>
-              <div class="font-mono font-bold text-slate-900 text-base">${el.eData.fullHtml}</div>
+            <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-400/30">
+              <div class="text-xs font-semibold text-blue-400 mb-1">Sắp xếp lại theo từng lớp vỏ (Cấu hình đầy đủ):</div>
+              <div class="font-mono-code font-bold text-main text-base">${el.eData.fullHtml}</div>
             </div>
-            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
-              <div class="text-xs font-semibold text-indigo-700 mb-1">Cấu hình electron viết gọn (dùng khí hiếm gần nhất):</div>
-              <div class="font-mono font-bold text-indigo-900 text-base">${el.eData.shortHtml}</div>
+            <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-400/30">
+              <div class="text-xs font-semibold text-indigo-400 mb-1">Cấu hình electron viết gọn (dùng khí hiếm gần nhất):</div>
+              <div class="font-mono-code font-bold text-indigo-400 text-base">${el.eData.shortHtml}</div>
             </div>
             ${el.eData.exceptionNote ? `
-              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+              <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-400/35 text-xs text-amber-400 font-medium">
                 ⚠️ <strong>Ngoại lệ bền vững:</strong> ${el.eData.exceptionNote}
               </div>
             ` : ""}
@@ -1164,44 +1756,44 @@
         </div>
 
         <!-- BƯỚC 2 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="step-card-enter glass-card rounded-2xl p-5 space-y-3" style="animation-delay:180ms">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">2</span>
-            <h4 class="text-base font-extrabold text-slate-900">Bước 2: Phân bố vào các ô lượng tử (Orbital hóa trị)</h4>
+            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shadow">2</span>
+            <h4 class="text-base font-extrabold text-main">Bước 2: Phân bố vào các ô lượng tử (Orbital hóa trị)</h4>
           </div>
           <div class="pl-0 sm:pl-9 space-y-3">
-            <p class="text-xs text-slate-500">Tuân theo nguyên lý Pauli (tối đa 2e ngược chiều spin mỗi ô) và quy tắc Hund (điền tối đa số e độc thân trước khi ghép đôi):</p>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 overflow-x-auto">
+            <p class="text-xs text-sub">Tuân theo nguyên lý Pauli (tối đa 2e ngược chiều spin mỗi ô) và quy tắc Hund (điền tối đa số e độc thân trước khi ghép đôi):</p>
+            <div class="p-4 rounded-xl surface-subtle overflow-x-auto custom-scroll">
               ${orbHtml}
             </div>
-            <div class="text-sm font-semibold text-slate-700">
-              → Số electron độc thân ở các phân lớp hóa trị: <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-800 font-extrabold">${totalUnpaired} electron độc thân</span>
+            <div class="text-sm font-semibold text-sub">
+              → Số electron độc thân ở các phân lớp hóa trị: <span class="px-2.5 py-0.5 rounded-lg bg-blue-500/20 text-blue-400 font-extrabold">${totalUnpaired} electron độc thân</span>
             </div>
           </div>
         </div>
 
         <!-- BƯỚC 3 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="step-card-enter glass-card rounded-2xl p-5 space-y-3" style="animation-delay:270ms">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">3</span>
-            <h4 class="text-base font-extrabold text-slate-900">Bước 3: Xác định vị trí &amp; Dự đoán tính chất</h4>
+            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shadow">3</span>
+            <h4 class="text-base font-extrabold text-main">Bước 3: Xác định vị trí &amp; Dự đoán tính chất</h4>
           </div>
           <div class="pl-0 sm:pl-9 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-slate-900 mb-1">1. Ô nguyên tố: Ô số ${el.z}</div>
-              <p class="text-xs text-slate-600">Vì số thứ tự ô nguyên tố luôn bằng số hiệu nguyên tử Z = ${el.z}.</p>
+            <div class="p-3.5 rounded-xl surface-subtle">
+              <div class="font-bold text-main mb-1">1. Ô nguyên tố: Ô số ${el.z}</div>
+              <p class="text-xs text-sub">Vì số thứ tự ô nguyên tố luôn bằng số hiệu nguyên tử Z = ${el.z}.</p>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-slate-900 mb-1">2. Chu kỳ: Chu kỳ ${el.period}</div>
-              <p class="text-xs text-slate-600">Vì nguyên tử có <strong>${el.eData.maxN} lớp electron</strong> (${el.eData.shells.join(" / ")}).</p>
+            <div class="p-3.5 rounded-xl surface-subtle">
+              <div class="font-bold text-main mb-1">2. Chu kỳ: Chu kỳ ${el.period}</div>
+              <p class="text-xs text-sub">Vì nguyên tử có <strong>${el.eData.maxN} lớp electron</strong> (${el.eData.shells.join(" / ")}).</p>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-slate-900 mb-1">3. Nhóm: ${el.groupDisplay}</div>
-              <p class="text-xs text-slate-600">${groupExplain}</p>
+            <div class="p-3.5 rounded-xl surface-subtle">
+              <div class="font-bold text-main mb-1">3. Nhóm: ${el.groupDisplay}</div>
+              <p class="text-xs text-sub">${groupExplain}</p>
             </div>
-            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-              <div class="font-bold text-emerald-900 mb-1">4. Phân loại: ${CAT_LABELS[el.cat]}</div>
-              <p class="text-xs text-slate-700">${getChemicalTendency(el)}</p>
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+              <div class="font-bold text-emerald-400 mb-1">4. Phân loại: ${CAT_LABELS[el.cat]}</div>
+              <p class="text-xs text-main opacity-90">${getChemicalTendency(el)}</p>
             </div>
           </div>
         </div>
@@ -1209,7 +1801,7 @@
     }
 
     /*************************************************************************
-     * 7. QUẢN LÝ TAB, SỰ KIỆN & LƯU THÔNG TIN NHÓM (localStorage)
+     * 7. QUẢN LÝ TAB, DARK/LIGHT MODE & THÔNG TIN NHÓM (localStorage)
      *************************************************************************/
     function switchTab(tabIndex) {
       const p1 = document.getElementById("tabPanel1");
@@ -1217,17 +1809,31 @@
       const b1 = document.getElementById("tabBtn1");
       const b2 = document.getElementById("tabBtn2");
 
+      const activeBtnCls = "btn-tactile flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25";
+      const idleBtnCls = "btn-tactile flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer surface-subtle text-sub hover:text-main";
+
       if (tabIndex === 1) {
-        p1.classList.remove("hidden");
+        p1.classList.remove("hidden", "tab-panel-enter");
+        void p1.offsetWidth;
+        p1.classList.add("tab-panel-enter");
         p2.classList.add("hidden");
-        b1.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-blue-600 text-white shadow-sm";
-        b2.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        b1.className = activeBtnCls;
+        b2.className = idleBtnCls;
       } else {
+        p2.classList.remove("hidden", "tab-panel-enter");
+        void p2.offsetWidth;
+        p2.classList.add("tab-panel-enter");
         p1.classList.add("hidden");
-        p2.classList.remove("hidden");
-        b2.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-blue-600 text-white shadow-sm";
-        b1.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        b2.className = activeBtnCls;
+        b1.className = idleBtnCls;
       }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = theme === "light" ? "☀️" : "🌙";
+      localStorage.setItem("stem_chem10_theme", theme);
     }
 
     function loadGroupInfo() {
@@ -1244,9 +1850,20 @@
     }
 
     function initApp() {
+      // Khởi tạo giao diện Sáng / Tối (mặc định Dark Mode hiện đại)
+      const savedTheme = localStorage.getItem("stem_chem10_theme") || "dark";
+      applyTheme(savedTheme);
+
+      initMolecularBackground();
       loadGroupInfo();
       renderPeriodicTable();
-      renderStepByStep(ELEMENTS_BY_Z[26]); // Mặc định hiển thị Fe (Z=26) ở Tab 2
+      renderStepByStep(ELEMENTS_BY_Z[26]);
+
+      // Nút đổi Dark / Light Mode
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
 
       // Chuyển tab
       document.getElementById("tabBtn1").addEventListener("click", () => switchTab(1));
@@ -1272,9 +1889,9 @@
         btn.addEventListener("click", () => {
           state.subDisplay = btn.dataset.sub;
           document.querySelectorAll(".sub-btn").forEach(b => {
-            b.className = "sub-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer";
+            b.className = "sub-btn btn-tactile px-3 py-1.5 text-xs font-semibold rounded-lg text-sub hover:text-main cursor-pointer";
           });
-          btn.className = "sub-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-blue-700 shadow-sm cursor-pointer";
+          btn.className = "sub-btn btn-tactile px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-sm cursor-pointer";
           renderPeriodicTable();
         });
       });
@@ -1283,8 +1900,8 @@
       document.querySelectorAll(".flt-cat").forEach(btn => {
         btn.addEventListener("click", () => {
           state.cat = btn.dataset.val;
-          document.querySelectorAll(".flt-cat").forEach(b => b.classList.remove("ring-2", "ring-slate-900"));
-          btn.classList.add("ring-2", "ring-slate-900");
+          document.querySelectorAll(".flt-cat").forEach(b => b.classList.remove("ring-2", "ring-blue-400"));
+          btn.classList.add("ring-2", "ring-blue-400");
           applyFilters();
         });
       });
@@ -1294,9 +1911,9 @@
         btn.addEventListener("click", () => {
           state.block = btn.dataset.val;
           document.querySelectorAll(".flt-blk").forEach(b => {
-            b.className = "flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            b.className = "flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer";
           });
-          btn.className = "flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer";
+          btn.className = "flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white cursor-pointer";
           applyFilters();
         });
       });
@@ -1306,9 +1923,9 @@
         btn.addEventListener("click", () => {
           state.physState = btn.dataset.val;
           document.querySelectorAll(".flt-st").forEach(b => {
-            b.className = "flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            b.className = "flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer";
           });
-          btn.className = "flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer";
+          btn.className = "flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white cursor-pointer";
           applyFilters();
         });
       });
@@ -1321,16 +1938,16 @@
         state.physState = "all";
         searchInput.value = "";
         clearBtn.classList.add("hidden");
-        document.querySelectorAll(".flt-cat").forEach(b => b.classList.remove("ring-2", "ring-slate-900"));
+        document.querySelectorAll(".flt-cat").forEach(b => b.classList.remove("ring-2", "ring-blue-400"));
         document.querySelectorAll(".flt-blk").forEach((b, i) => {
           b.className = i === 0
-            ? "flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer"
-            : "flt-blk px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            ? "flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white cursor-pointer"
+            : "flt-blk btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer";
         });
         document.querySelectorAll(".flt-st").forEach((b, i) => {
           b.className = i === 0
-            ? "flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer"
-            : "flt-st px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            ? "flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white cursor-pointer"
+            : "flt-st btn-tactile px-2.5 py-1 text-xs font-semibold rounded-lg surface-subtle text-sub hover:text-main cursor-pointer";
         });
         applyFilters();
       });
@@ -1358,26 +1975,30 @@
         });
       });
 
-      // Đóng modal khi bấm ra ngoài nền tối
+      // Đóng modal khi bấm nền tối hoặc nhấn phím Escape
       document.getElementById("elementModal").addEventListener("click", e => {
-        if (e.target.id === "elementModal") closeElementModal();
+        if (e.target.id === "elementModal") closeModal("elementModal");
+      });
+      document.getElementById("groupModal").addEventListener("click", e => {
+        if (e.target.id === "groupModal") closeModal("groupModal");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeModal("elementModal");
+          closeModal("groupModal");
+        }
       });
 
       // Modal chỉnh sửa thông tin nhóm
-      const groupModal = document.getElementById("groupModal");
       document.getElementById("btnEditGroup").addEventListener("click", () => {
         const info = loadGroupInfo();
         document.getElementById("inpProduct").value = info.product;
         document.getElementById("inpGroup").value = info.group;
         document.getElementById("inpClass").value = info.cls;
-        groupModal.classList.remove("hidden");
+        openModal("groupModal");
       });
-      const closeGModal = () => groupModal.classList.add("hidden");
-      document.getElementById("closeGroupModal").addEventListener("click", closeGModal);
-      document.getElementById("cancelGroupModal").addEventListener("click", closeGModal);
-      groupModal.addEventListener("click", e => {
-        if (e.target.id === "groupModal") closeGModal();
-      });
+      document.getElementById("closeGroupModal").addEventListener("click", () => closeModal("groupModal"));
+      document.getElementById("cancelGroupModal").addEventListener("click", () => closeModal("groupModal"));
 
       document.getElementById("groupForm").addEventListener("submit", e => {
         e.preventDefault();
@@ -1388,7 +2009,7 @@
         };
         localStorage.setItem("stem_chem10_group", JSON.stringify(info));
         loadGroupInfo();
-        closeGModal();
+        closeModal("groupModal");
       });
     }
 
